@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750"><rect width="1200" height="750" fill="#dfe7ff"/><path fill="#c3d0fb" d="M0 520H1200V750H0z"/>
+<ellipse cx="420" cy="585" rx="210" ry="26" fill="#98a9e6"/><path fill="none" stroke="#c8462e" stroke-width="42" d="M560 330c120-20 120 160-10 150"/><path fill="#e85c3f" d="M250 240H590V500c0 50-35 85-85 85H335c-50 0-85-35-85-85z"/><path fill="#c8462e" d="M500 240h90V500c0 50-35 85-85 85h-60c40-20 55-50 55-100z"/><ellipse cx="420" cy="240" rx="170" ry="34" fill="#ffd9cc"/><ellipse cx="420" cy="246" rx="142" ry="23" fill="#5a2f22"/>
+<g fill="none" stroke="#0f9480" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M170 220V130H260M700 220V130H610M170 580V670H260M700 580V670H610"/></g>
+<path d="M770 400h90m-32-34l34 34-34 34" fill="none" stroke="#1f2350" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="c"><path fill="#ffc93d" d="M1010 150l85 45-85 45-85-45z"/><path fill="#eda915" d="M925 195l85 45v95l-85-45z"/><path fill="#c98500" d="M1095 195l-85 45v95l85-45z"/></g>
+<g transform="translate(-55 180)"><path fill="#35c3ab" d="M1010 150l85 45-85 45-85-45z"/><path fill="#149c86" d="M925 195l85 45v95l-85-45z"/><path fill="#0b7565" d="M1095 195l-85 45v95l85-45z"/></g>
+<g transform="translate(75 330)"><path fill="#8a92f7" d="M1010 150l85 45-85 45-85-45z"/><path fill="#5d66dd" d="M925 195l85 45v95l-85-45z"/><path fill="#3f47b5" d="M1095 195l-85 45v95l85-45z"/></g></svg>

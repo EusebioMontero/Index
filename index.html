@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Índice de prototipos</title>
+<meta name="claude:search" content="Índice o portfolio de prototipos y artefactos públicos de Eusebio Montero. Cada proyecto tiene una ficha de color con imagen, descripción, enlace para abrirlo y enlace al código. Se puede filtrar por tema: herramientas, cámara y sensores, juegos y aprender.">
+<meta name="description" content="Prototipos públicos de Eusebio Montero, listos para probar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#15161a,#f4f4f6);--soft:light-dark(#ececef,#26282e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1272px;margin:auto;padding-inline:16px}
+header{padding-block:clamp(24px,4vw,48px) 20px}
+h1,h2{font-family:Gabarito,Figtree,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:10px 0 20px;max-width:60ch;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--soft);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main{padding-bottom:clamp(32px,5vw,64px)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px}
+li{position:relative;display:flex;flex-direction:column;flex:1 1 300px;border-radius:18px;overflow:hidden;background:var(--f);color:var(--t)}
+li.ancho{flex:2.1 1 616px}
+img{display:block;width:100%;height:240px;object-fit:cover}
+.ancho img{height:clamp(240px,34vw,330px);object-position:top}
+.ficha{display:flex;flex-direction:column;flex:1;padding:20px}
+h2{font-size:27px}
+a{color:inherit}
+h2 a{text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+li:hover h2 a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.ficha p{margin:8px 0 0;max-width:62ch}
+.ficha .aviso{font-weight:600}
+.pie{margin-top:auto;padding-top:8px}
+.pie a{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<header>
+<h1>Índice de prototipos</h1>
+<p>Proyectos públicos de Eusebio Montero que puedes abrir y probar ahora mismo.</p>
+<nav id="temas" aria-label="Filtrar por tema"></nav>
+</header>
+<main><ul id="lista"></ul></main>
+<script src="proyectos.js"></script>
+<script>
+{
+  const lista = document.getElementById("lista");
+  const temas = document.getElementById("temas");
+  const crea = (etiqueta, datos, ...hijos) => {
+    const e = Object.assign(document.createElement(etiqueta), datos);
+    e.append(...hijos);
+    return e;
+  };
+  const ficha = p => {
+    const cuerpo = crea("div", { className: "ficha" },
+      crea("h2", {}, crea("a", { href: p.url, textContent: p.nombre })),
+      crea("p", { textContent: p.texto }));
+    if (p.aviso) cuerpo.append(crea("p", { className: "aviso", textContent: p.aviso }));
+    if (p.codigo) cuerpo.append(crea("div", { className: "pie" },
+      crea("a", { href: p.codigo, textContent: "Ver el código", ariaLabel: "Ver el código de " + p.nombre })));
+    const li = crea("li", { className: p.ancho ? "ancho" : "" },
+      crea("img", { src: "img/" + p.imagen, alt: p.alt }), cuerpo);
+    li.style.setProperty("--f", p.fondo);
+    li.style.setProperty("--t", p.tinta);
+    return li;
+  };
+  const pinta = tema => {
+    lista.replaceChildren(...PROYECTOS.filter(p => !tema || p.temas.includes(tema)).map(ficha));
+    for (const b of temas.children) b.setAttribute("aria-pressed", b.value === tema);
+  };
+  for (const t of ["", ...new Set(PROYECTOS.flatMap(p => p.temas))])
+    temas.append(crea("button", { type: "button", value: t, textContent: t || "Todos", onclick: () => pinta(t) }));
+  pinta("");
+}
+</script>
+</body>
+</html>
