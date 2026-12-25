@@ -43,6 +43,17 @@ const PROYECTOS = [
     fondo: "#1a5fd0", tinta: "#ffffff"
   },
   {
+    nombre: "MapIt",
+    url: "https://mapit-web.com",
+    codigo: "https://github.com/EMC2-MapItApp/web",
+    texto: "Un mapa de eventos y lugares cercanos. Puedes explorarlo sin cuenta, publicar los tuyos e inscribirte en los de otras personas.",
+    aviso: "Para publicar o inscribirse hay que registrarse",
+    temas: ["Herramientas"],
+    imagen: "mapit.svg",
+    alt: "Ilustración de un mapa con tres chinchetas de colores, una de ellas con un calendario",
+    fondo: "#3f51b5", tinta: "#ffffff", ancho: true
+  },
+  {
     nombre: "Leo con Rebeca",
     url: "https://eusebiomontero.github.io/leer_con_Rebeca/",
     codigo: "https://github.com/EusebioMontero/leer_con_Rebeca",
