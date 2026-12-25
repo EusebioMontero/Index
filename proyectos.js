@@ -86,6 +86,16 @@ const PROYECTOS = [
     fondo: "#ff9f43", tinta: "#2b1500"
   },
   {
+    nombre: "Home IoT",
+    url: "https://home-iot-0-01.web.app",
+    texto: "Ajusta desde el móvil el umbral de temperatura con el que un ESP8266 enciende su LED en casa.",
+    aviso: "Pide iniciar sesión con Google",
+    temas: ["Herramientas", "Cámara y sensores"],
+    imagen: "home-iot.svg",
+    alt: "Ilustración de un dial de temperatura a 25 grados junto a un LED encendido",
+    fondo: "#a8dfe8", tinta: "#10252b"
+  },
+  {
     nombre: "Escáner MTG",
     url: "https://eusebiomontero.github.io/Magic_scaner/",
     codigo: "https://github.com/EusebioMontero/Magic_scaner",
