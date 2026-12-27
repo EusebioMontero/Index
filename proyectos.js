@@ -114,5 +114,15 @@ const PROYECTOS = [
     imagen: "clases-ingles.svg",
     alt: "Ilustración de una calle con oficina de correos, cine y café rotulados en inglés",
     fondo: "#d8412f", tinta: "#ffffff"
+  },
+  {
+    nombre: "2048 en azulejos",
+    url: "https://eusebiomontero.github.io/My_2048/",
+    codigo: "https://github.com/EusebioMontero/My_2048",
+    texto: "El juego de unir números iguales hasta llegar al 2048, con un azulejo pintado distinto para cada número. Se juega deslizando el dedo o con las flechas.",
+    temas: ["Juegos"],
+    imagen: "2048-azulejos.jpg",
+    alt: "Pared de azulejos de colores numerados, con el 2048 en el centro",
+    fondo: "#1d46b0", tinta: "#ffffff"
   }
 ];
